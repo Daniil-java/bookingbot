@@ -37,7 +37,7 @@ public class BookingTimeUpdateHandler implements UpdateHandler {
     private final TelegramService telegramService;
     private final BookingUpdateHandler bookingUpdateHandler;
     private final BookingObjectService bookingObjectService;
-    private static final String RESPONSE_MSG = "⏰Выберите время: ";
+    private static final String RESPONSE_MSG = "У вас есть 10 минут, чтобы выбрать время \n⏰Выберите время: ";
     private static final String BACK_TXT = "Назад";
     private static final String BACK_CMD = Command.CALENDAR.getCommandText() + TelegramFacade.DELIMETER + "%s";
 

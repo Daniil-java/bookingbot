@@ -1,6 +1,9 @@
 package com.kuklin.bookingbot.processors;
 
 import com.kuklin.bookingbot.entities.Booking;
+import com.kuklin.bookingbot.entities.TelegramUser;
+import com.kuklin.bookingbot.services.TelegramService;
+import com.kuklin.bookingbot.services.TelegramUserService;
 import com.kuklin.bookingbot.services.bookingservices.BookingService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +19,9 @@ import java.util.List;
 @Slf4j
 public class BookingStatusScheduleProcessor implements ScheduleProcessor{
     private final BookingService bookingService;
+    private final TelegramUserService telegramUserService;
+    private final TelegramService telegramService;
+    private static final String BOOKING_REMOVE = "Время бронирование истекло!";
     @Override
     @Transactional
     public void process() {
@@ -42,6 +48,8 @@ public class BookingStatusScheduleProcessor implements ScheduleProcessor{
         for (Booking booking : bookings) {
             if (Duration.between(booking.getUpdatedAt(), now).toMinutes() > defaultBookingProcessTime) {
                 bookingService.deleteById(booking.getId());
+                TelegramUser telegramUser = telegramUserService.getTelegramUserByIdOrNull(booking.getTelegramUserId());
+                telegramService.sendReturnedMessage(telegramUser.getTelegramId(), BOOKING_REMOVE);
             }
         }
     }

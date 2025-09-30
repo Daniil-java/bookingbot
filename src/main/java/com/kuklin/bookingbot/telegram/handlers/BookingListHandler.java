@@ -29,6 +29,7 @@ public class BookingListHandler implements UpdateHandler{
     private final BookingObjectService bookingObjectService;
     private final DeleteBookingUpdateHandler deleteBookingUpdateHandler;
     private static final String CANCEL_BTN = "Отменить";
+    private static final String RESPONSE_MSG = "У вас нет актуальных записей";
     /*
     Ожидается только message
     Обработчик отвечает за
@@ -51,6 +52,10 @@ public class BookingListHandler implements UpdateHandler{
                     getDeleteKeyboard(booking.getId()),
                     null
             );
+        }
+
+        if (bookings.isEmpty()) {
+            telegramService.sendReturnedMessage(chatId, RESPONSE_MSG);
         }
     }
 
